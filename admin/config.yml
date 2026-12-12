@@ -1,0 +1,35 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/azmion-site   # change this
+  branch: main
+  base_url: https://azmionstudio.com       # your live site URL
+  auth_endpoint: oauth/auth
+media_folder: images/uploads
+public_folder: /images/uploads
+collections:
+  - name: site
+    label: Website
+    files:
+      - name: site
+        label: Whole website
+        file: content/site.json
+        fields:
+          - {label: Brand, name: brand, widget: object, fields: [{label: Name, name: name, widget: string}, {label: Logo (leave empty for text logo), name: logo, widget: image, required: false}, {label: Tagline, name: tagline, widget: text}]}
+          - label: Menu
+            name: nav
+            widget: list
+            fields: [{label: Label, name: label, widget: string}, {label: Link, name: link, widget: string}]
+          - {label: Hero, name: hero, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Subtitle, name: subtitle, widget: string}, {label: Text, name: text, widget: text}, {label: Button 1, name: button1, widget: string}, {label: Button 1 link, name: button1_link, widget: string}, {label: Button 2, name: button2, widget: string}, {label: Button 2 link, name: button2_link, widget: string}]}
+          - {label: Services, name: services, widget: list, field: {label: Service, name: s, widget: string}}
+          - {label: Process, name: process, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Steps, name: items, widget: list, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: text}]}]}
+          - {label: Stats and industries, name: stats, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Stats, name: items, widget: list, fields: [{label: Value, name: value, widget: string}, {label: Label, name: label, widget: string}]}, {label: Industries title, name: sectors_title, widget: string}, {label: Industries, name: sectors, widget: list, field: {label: Industry, name: i, widget: string}}]}
+          - {label: Work heading, name: cases, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: string}]}
+          - label: Projects (first 4 show as cards, all show in the top slider)
+            name: projects
+            widget: list
+            fields: [{label: Title, name: title, widget: string}, {label: Category, name: category, widget: string}, {label: Image, name: image, widget: image, required: false}, {label: Link, name: link, widget: string, required: false}]
+          - {label: Why choose us, name: reasons, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Reasons, name: items, widget: list, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: text}]}]}
+          - {label: Blog, name: blog, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Posts, name: posts, widget: list, fields: [{label: Title, name: title, widget: string}, {label: Date, name: date, widget: string}, {label: Short summary, name: excerpt, widget: text}, {label: Full post, name: body, widget: text}]}]}
+          - {label: Call to action, name: cta, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: text}, {label: Button, name: button, widget: string}, {label: Link, name: link, widget: string}]}
+          - {label: Contact, name: contact, widget: object, fields: [{label: Email, name: email, widget: string}, {label: Phone, name: phone, widget: string}, {label: WhatsApp number (digits only), name: whatsapp, widget: string}, {label: WhatsApp button text, name: whatsapp_label, widget: string}, {label: Address, name: address, widget: string, required: false}]}
+          - {label: Footer text, name: footer, widget: string}
