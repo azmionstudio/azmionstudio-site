@@ -39,7 +39,6 @@
     "Brand Identity",
     "Logo Design",
     "Packaging & Print",
-    "Web & UI/UX",
     "Social Media",
     "Video Editing"
   ],
@@ -101,27 +100,27 @@
   },
   "projects": [
     {
-      "title": "Healthy Hugs Healthcare",
-      "category": "Brand & Design",
-      "image": "/images/uploads/nextgen-profile-1.png",
+      "title": "Aurco",
+      "category": "Collateral Design",
+      "image": "/images/uploads/a5-table-calendar.webp",
       "link": ""
     },
     {
-      "title": "3rd Bon Cafe",
-      "category": "Brand & Design",
-      "image": "",
+      "title": "Aurenza",
+      "category": "Packaging Design",
+      "image": "/images/uploads/shopping-bag-2.webp",
       "link": ""
     },
     {
-      "title": "Padel Gems",
-      "category": "Brand & Design",
-      "image": "",
+      "title": "NextGen Solutions",
+      "category": "Brand Collateral Design",
+      "image": "/images/uploads/nextgen-profile-1.webp",
       "link": ""
     },
     {
-      "title": "Wasta",
+      "title": "The Solece Cafe",
       "category": "Brand & Design",
-      "image": "",
+      "image": "/images/uploads/solece-mck-1.webp",
       "link": ""
     }
   ],
