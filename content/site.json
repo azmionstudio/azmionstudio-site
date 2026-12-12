@@ -1,54 +1,174 @@
 {
-  "brand": {"name": "Azmion Studio", "logo": "", "tagline": "Premium design and creative studio for brands that want to be taken seriously."},
-  "nav": [{"label": "Home", "link": "#top"}, {"label": "Process", "link": "#process"}, {"label": "Work", "link": "#work"}, {"label": "Journal", "link": "#blog"}, {"label": "Contact", "link": "#contact"}],
+  "brand": {
+    "name": "Azmion Studio",
+    "logo": "/images/uploads/azmion-studio-logo-04.svg",
+    "tagline": "Premium design and creative studio for brands that want to be taken seriously."
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "link": "#top"
+    },
+    {
+      "label": "Process",
+      "link": "#process"
+    },
+    {
+      "label": "Work",
+      "link": "#work"
+    },
+    {
+      "label": "Journal",
+      "link": "#blog"
+    },
+    {
+      "label": "Contact",
+      "link": "#contact"
+    }
+  ],
   "hero": {
     "title": "Design that builds brands people trust.",
     "subtitle": "Brand identity, design and creative studio.",
     "text": "We create strategic, premium visual systems for businesses, from logos and packaging to print, digital and video, built to position your brand at the top of its market.",
-    "button1": "See our work", "button1_link": "#work",
-    "button2": "Contact", "button2_link": "#contact"
+    "button1": "See our work",
+    "button1_link": "#work",
+    "button2": "Contact",
+    "button2_link": "#contact"
   },
-  "services": ["Brand Identity", "Logo Design", "Packaging & Print", "Web & UI/UX", "Social Media", "Video Editing"],
+  "services": [
+    "Brand Identity",
+    "Logo Design",
+    "Packaging & Print",
+    "Web & UI/UX",
+    "Social Media",
+    "Video Editing"
+  ],
   "process": {
     "title": "Every strong brand starts with a clear strategy.",
     "items": [
-      {"title": "Discovery", "text": "We start by understanding your business, audience, goals and what makes you different."},
-      {"title": "Strategy", "text": "We study your market and competitors to find the positioning that sets you apart."},
-      {"title": "Concept", "text": "Strategy becomes a creative direction that guides the whole visual identity."},
-      {"title": "Design", "text": "Logo, colors, typography and graphics, designed for real-world use across every touchpoint."},
-      {"title": "Review", "text": "You review the work, we refine it together until it is right."},
-      {"title": "Delivery", "text": "You receive organised, print-ready and digital files with brand guidelines."}
+      {
+        "title": "Discovery",
+        "text": "We start by understanding your business, audience, goals and what makes you different."
+      },
+      {
+        "title": "Strategy",
+        "text": "We study your market and competitors to find the positioning that sets you apart."
+      },
+      {
+        "title": "Concept",
+        "text": "Strategy becomes a creative direction that guides the whole visual identity."
+      },
+      {
+        "title": "Design",
+        "text": "Logo, colors, typography and graphics, designed for real-world use across every touchpoint."
+      },
+      {
+        "title": "Review",
+        "text": "You review the work, we refine it together until it is right."
+      },
+      {
+        "title": "Delivery",
+        "text": "You receive organised, print-ready and digital files with brand guidelines."
+      }
     ]
   },
   "stats": {
     "title": "A little about our journey",
-    "items": [{"value": "KSA + India", "label": "markets served"}, {"value": "Brand to print", "label": "end-to-end design delivery"}],
+    "items": [
+      {
+        "value": "KSA + India",
+        "label": "markets served"
+      },
+      {
+        "value": "Brand to print",
+        "label": "end-to-end design delivery"
+      }
+    ],
     "sectors_title": "Industries we serve",
-    "sectors": ["Real Estate", "Restaurants & Cafes", "Healthcare", "Events", "Retail & E-commerce", "Printing & Merchandise", "Technology"]
+    "sectors": [
+      "Real Estate",
+      "Restaurants & Cafes",
+      "Healthcare",
+      "Events",
+      "Retail & E-commerce",
+      "Printing & Merchandise",
+      "Technology"
+    ]
   },
-  "cases": {"title": "Selected work", "text": "A look at brands we have helped present themselves better."},
+  "cases": {
+    "title": "Selected work",
+    "text": "A look at brands we have helped present themselves better."
+  },
   "projects": [
-    {"title": "Healthy Hugs Healthcare", "category": "Brand & Design", "image": "", "link": ""},
-    {"title": "3rd Bon Cafe", "category": "Brand & Design", "image": "", "link": ""},
-    {"title": "Padel Gems", "category": "Brand & Design", "image": "", "link": ""},
-    {"title": "Wasta", "category": "Brand & Design", "image": "", "link": ""}
+    {
+      "title": "Healthy Hugs Healthcare",
+      "category": "Brand & Design",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "3rd Bon Cafe",
+      "category": "Brand & Design",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Padel Gems",
+      "category": "Brand & Design",
+      "image": "",
+      "link": ""
+    },
+    {
+      "title": "Wasta",
+      "category": "Brand & Design",
+      "image": "",
+      "link": ""
+    }
   ],
   "reasons": {
     "title": "Why choose Azmion",
     "items": [
-      {"title": "Strategy before aesthetics", "text": "Every visual decision is backed by a clear purpose, personality and positioning."},
-      {"title": "Stand out from competitors", "text": "A good logo is not enough. We build an identity people remember."},
-      {"title": "Exclusive in every detail", "text": "No ready-made templates. Your identity is built from scratch."},
-      {"title": "More than a logo", "text": "You get a complete visual system that stays consistent and professional everywhere."}
+      {
+        "title": "Strategy before aesthetics",
+        "text": "Every visual decision is backed by a clear purpose, personality and positioning."
+      },
+      {
+        "title": "Stand out from competitors",
+        "text": "A good logo is not enough. We build an identity people remember."
+      },
+      {
+        "title": "Exclusive in every detail",
+        "text": "No ready-made templates. Your identity is built from scratch."
+      },
+      {
+        "title": "More than a logo",
+        "text": "You get a complete visual system that stays consistent and professional everywhere."
+      }
     ]
   },
   "blog": {
     "title": "Journal",
     "posts": [
-      {"title": "Why strategy comes before design", "date": "December 2026", "excerpt": "A short note on why good branding starts with questions, not colors.", "body": "Write your full post here from the admin panel."}
+      {
+        "title": "Why strategy comes before design",
+        "date": "December 2026",
+        "excerpt": "A short note on why good branding starts with questions, not colors.",
+        "body": "Write your full post here from the admin panel."
+      }
     ]
   },
-  "cta": {"title": "Ready to start your project?", "text": "Get in touch and we will turn your idea into a clear, premium brand.", "button": "Get a quote", "link": "https://wa.me/918433561631"},
-  "contact": {"email": "azmionstudio@gmail.com", "phone": "+91 8433561631", "whatsapp": "918433561631", "whatsapp_label": "Chat on WhatsApp", "address": ""},
+  "cta": {
+    "title": "Ready to start your project?",
+    "text": "Get in touch and we will turn your idea into a clear, premium brand.",
+    "button": "Get a quote",
+    "link": "https://wa.me/918433561631"
+  },
+  "contact": {
+    "email": "azmionstudio@gmail.com",
+    "phone": "+91 8433561631",
+    "whatsapp": "918433561631",
+    "whatsapp_label": "Chat on WhatsApp",
+    "address": ""
+  },
   "footer": "© 2026 Azmion Studio. All rights reserved."
 }
