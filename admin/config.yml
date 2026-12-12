@@ -1,8 +1,8 @@
 backend:
   name: github
-  repo: YOUR_GITHUB_USERNAME/azmion-site   # change this
+  repo: azmionstudio/azmionstudio-site   # change this
   branch: main
-  base_url: https://azmionstudio.com       # your live site URL
+  base_url: https://azmionstudio-site.azmionstudio.workers.dev       # your live site URL
   auth_endpoint: oauth/auth
 media_folder: images/uploads
 public_folder: /images/uploads
