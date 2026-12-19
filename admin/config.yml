@@ -1,35 +1,287 @@
 backend:
   name: github
-  repo: azmionstudio/azmionstudio-site   # change this
+  repo: azmionstudio/azmionstudio-site
   branch: main
-  base_url: https://azmionstudio.com       # your live site URL
+  base_url: https://azmionstudio.com
   auth_endpoint: oauth/auth
 media_folder: images/uploads
 public_folder: /images/uploads
 collections:
+- name: site
+  label: Website content
+  files:
   - name: site
-    label: Website
-    files:
-      - name: site
-        label: Whole website
-        file: content/site.json
+    label: Edit your website
+    file: content/site.json
+    fields:
+    - label: Brand
+      name: brand
+      widget: object
+      fields:
+      - label: Name
+        name: name
+        widget: string
+      - label: Logo (leave empty for text logo)
+        name: logo
+        widget: image
+        required: false
+      - label: Tagline
+        name: tagline
+        widget: text
+      collapsed: true
+    - label: Menu
+      name: nav
+      widget: list
+      fields:
+      - label: Label
+        name: label
+        widget: string
+      - label: Link
+        name: link
+        widget: string
+      collapsed: true
+      summary: '{{fields.label}}'
+      label_singular: menu link
+    - label: Hero
+      name: hero
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Subtitle
+        name: subtitle
+        widget: string
+      - label: Text
+        name: text
+        widget: text
+      - label: Button 1
+        name: button1
+        widget: string
+      - label: Button 1 link
+        name: button1_link
+        widget: string
+      - label: Button 2
+        name: button2
+        widget: string
+      - label: Button 2 link
+        name: button2_link
+        widget: string
+      collapsed: true
+      hint: The first thing visitors see.
+    - label: Services
+      name: services
+      widget: list
+      field:
+        label: Service
+        name: s
+        widget: string
+      collapsed: true
+      label_singular: service
+      hint: Shown as the scrolling line under the hero.
+    - label: Process
+      name: process
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Steps
+        name: items
+        widget: list
         fields:
-          - {label: Brand, name: brand, widget: object, fields: [{label: Name, name: name, widget: string}, {label: Logo (leave empty for text logo), name: logo, widget: image, required: false}, {label: Tagline, name: tagline, widget: text}]}
-          - label: Menu
-            name: nav
-            widget: list
-            fields: [{label: Label, name: label, widget: string}, {label: Link, name: link, widget: string}]
-          - {label: Hero, name: hero, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Subtitle, name: subtitle, widget: string}, {label: Text, name: text, widget: text}, {label: Button 1, name: button1, widget: string}, {label: Button 1 link, name: button1_link, widget: string}, {label: Button 2, name: button2, widget: string}, {label: Button 2 link, name: button2_link, widget: string}]}
-          - {label: Services, name: services, widget: list, field: {label: Service, name: s, widget: string}}
-          - {label: Process, name: process, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Steps, name: items, widget: list, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: text}]}]}
-          - {label: Stats and industries, name: stats, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Stats, name: items, widget: list, fields: [{label: Value, name: value, widget: string}, {label: Label, name: label, widget: string}]}, {label: Industries title, name: sectors_title, widget: string}, {label: Industries, name: sectors, widget: list, field: {label: Industry, name: i, widget: string}}]}
-          - {label: Work heading, name: cases, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: string}]}
-          - label: Projects (first 4 show as cards, all show in the top slider)
-            name: projects
-            widget: list
-            fields: [{label: Title, name: title, widget: string}, {label: Category, name: category, widget: string}, {label: Image, name: image, widget: image, required: false}, {label: Link, name: link, widget: string, required: false}]
-          - {label: Why choose us, name: reasons, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Reasons, name: items, widget: list, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: text}]}]}
-          - {label: Blog, name: blog, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Posts, name: posts, widget: list, fields: [{label: Title, name: title, widget: string}, {label: Date, name: date, widget: string}, {label: Short summary, name: excerpt, widget: text}, {label: Full post, name: body, widget: text}]}]}
-          - {label: Call to action, name: cta, widget: object, fields: [{label: Title, name: title, widget: string}, {label: Text, name: text, widget: text}, {label: Button, name: button, widget: string}, {label: Link, name: link, widget: string}]}
-          - {label: Contact, name: contact, widget: object, fields: [{label: Email, name: email, widget: string}, {label: Phone, name: phone, widget: string}, {label: WhatsApp number (digits only), name: whatsapp, widget: string}, {label: WhatsApp button text, name: whatsapp_label, widget: string}, {label: Address, name: address, widget: string, required: false}]}
-          - {label: Footer text, name: footer, widget: string}
+        - label: Title
+          name: title
+          widget: string
+        - label: Text
+          name: text
+          widget: text
+        collapsed: true
+        summary: '{{fields.title}}'
+        label_singular: item
+      collapsed: true
+    - label: Stats and industries
+      name: stats
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Stats
+        name: items
+        widget: list
+        fields:
+        - label: Value
+          name: value
+          widget: string
+        - label: Label
+          name: label
+          widget: string
+        collapsed: true
+        summary: '{{fields.value}} · {{fields.label}}'
+        label_singular: item
+      - label: Industries title
+        name: sectors_title
+        widget: string
+      - label: Industries
+        name: sectors
+        widget: list
+        field:
+          label: Industry
+          name: i
+          widget: string
+        collapsed: true
+        label_singular: industry
+      collapsed: true
+    - label: Work heading
+      name: cases
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Text
+        name: text
+        widget: string
+      collapsed: true
+    - label: Projects (all show in the work grid and the top slider)
+      name: projects
+      widget: list
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Category
+        name: category
+        widget: string
+      - label: Image
+        name: image
+        widget: image
+        required: false
+      - label: Link
+        name: link
+        widget: string
+        required: false
+      - label: Description (shown when the project is opened)
+        name: description
+        widget: text
+        required: false
+      collapsed: true
+      summary: '{{fields.title}} · {{fields.category}}'
+      label_singular: project
+      add_to_top: true
+      hint: 'Add a new project at the top of the list. Image: use a clean mockup (JPG/WEBP/PNG).'
+    - label: Client logos (shown in a scrolling strip)
+      name: clients
+      widget: list
+      required: false
+      fields:
+      - label: Client name
+        name: name
+        widget: string
+      - label: Logo (white or dark logo on transparent background works best)
+        name: logo
+        widget: image
+        required: false
+      collapsed: true
+      summary: '{{fields.name}}'
+      label_singular: client
+      add_to_top: true
+      hint: Add client name and logo. A white or dark logo on a transparent background works best.
+    - label: Why choose us
+      name: reasons
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Reasons
+        name: items
+        widget: list
+        fields:
+        - label: Title
+          name: title
+          widget: string
+        - label: Text
+          name: text
+          widget: text
+        collapsed: true
+        summary: '{{fields.title}}'
+        label_singular: item
+      collapsed: true
+    - label: Blog
+      name: blog
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Posts
+        name: posts
+        widget: list
+        fields:
+        - label: Title
+          name: title
+          widget: string
+        - label: Date
+          name: date
+          widget: string
+        - label: Short summary
+          name: excerpt
+          widget: text
+        - label: Full post
+          name: body
+          widget: text
+        collapsed: true
+        summary: '{{fields.title}}'
+        label_singular: post
+      collapsed: true
+    - label: Call to action
+      name: cta
+      widget: object
+      fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Text
+        name: text
+        widget: text
+      - label: Button
+        name: button
+        widget: string
+      - label: Link
+        name: link
+        widget: string
+      collapsed: true
+    - label: Contact
+      name: contact
+      widget: object
+      fields:
+      - label: Email
+        name: email
+        widget: string
+      - label: Phone
+        name: phone
+        widget: string
+      - label: WhatsApp number (digits only)
+        name: whatsapp
+        widget: string
+      - label: WhatsApp button text
+        name: whatsapp_label
+        widget: string
+      - label: Address
+        name: address
+        widget: string
+        required: false
+      collapsed: true
+    - label: Footer text
+      name: footer
+      widget: string
+  editor:
+    preview: false
+site_url: https://azmionstudio.com
+display_url: https://azmionstudio.com
+logo_url: https://azmionstudio.com/images/uploads/azm-studio-white-web.svg
+locale: en
+show_preview_links: true
+publish_mode: simple

@@ -1,2 +1,33 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Azmion Admin</title></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Azmion Studio | Admin</title>
+<link rel="icon" href="/images/uploads/azm-studio-white-web.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ff6a1a;--ink:#101010;--bd:#e4e8e4;--gr:#d9f2c8}
+body,button,input,textarea,select{font-family:Manrope,system-ui,sans-serif!important}
+body{background:radial-gradient(60% 50% at 0 0,#e3efe3,transparent),#eef2ee!important;color:var(--ink)}
+/* header */
+[class*="AppHeader"]{background:#fff!important;border-bottom:1px solid var(--bd)!important;box-shadow:none!important}
+[class*="AppHeader"] a,[class*="AppHeader"] button{border-radius:12px!important;font-weight:600}
+[class*="AppHeader"] a[class*="active"],[class*="AppHeader"] a[aria-current]{background:var(--gr)!important;color:#15390a!important}
+/* sidebar + cards */
+[class*="SidebarContainer"],[class*="CollectionTop"],[class*="ListCard"],[class*="GridCard"],[class*="Card"]{border-radius:18px!important;border-color:var(--bd)!important}
+[class*="SidebarContainer"]{background:#fff!important;box-shadow:0 6px 24px -14px rgba(0,0,0,.25)!important}
+[class*="SidebarNavLink"][class*="active"],[class*="SidebarNavLink"][aria-current]{background:var(--gr)!important;color:#15390a!important;border-radius:12px!important}
+/* editor */
+[class*="EditorContainer"],[class*="ControlPaneContainer"]{background:transparent!important}
+[class*="ControlContainer"],[class*="ObjectWidgetTopBar"],[class*="ListItemTopBar"],[class*="StyledListItem"]{border-radius:14px!important}
+[class*="ControlContainer"] label,[class*="FieldLabel"]{font-weight:600!important;color:#2b2b2b!important}
+input[type=text],input[type=number],input[type=date],textarea,select,[class*="CodeMirror"],[class*="Select"] [class*="control"]{border-radius:12px!important;border:1px solid #d8ddd8!important;background:#fff!important;box-shadow:none!important}
+input:focus,textarea:focus{border-color:var(--or)!important;box-shadow:0 0 0 3px rgba(255,106,26,.15)!important}
+/* buttons */
+button[class*="Button"],[class*="PublishButton"],[class*="DropdownButton"],[class*="ToolbarButton"]{border-radius:12px!important;font-weight:600!important}
+button[class*="Button"][class*="primary"],[class*="PublishButton"],[class*="PublishedButton"]{background:var(--ink)!important;color:#fff!important}
+[class*="Toolbar"]{background:rgba(255,255,255,.9)!important;backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)!important;box-shadow:none!important}
+/* login */
+[class*="AuthenticationPage"]{background:radial-gradient(55% 60% at 85% 20%,#d63a0e,transparent 62%),radial-gradient(45% 55% at 0 100%,#124a78,transparent 70%),#050505!important}
+[class*="AuthenticationPage"] img{height:54px;width:auto;margin-bottom:20px}
+[class*="AuthenticationPage"] button{background:#fff!important;color:#000!important;border-radius:99px!important;padding:0 30px!important;height:46px;font-weight:700}
+[class*="AuthenticationPage"] h1,[class*="AuthenticationPage"] h2,[class*="AuthenticationPage"] p{color:#fff!important}
+::selection{background:rgba(255,106,26,.25)}
+</style></head>
 <body><script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script></body></html>
