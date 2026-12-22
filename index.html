@@ -98,6 +98,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#14a7f5,#ff5a00,#c1002b,#14a7f5);background-size:200% 100%;animation:slide 8s linear infinite}@keyframes slide{to{background-position:-200% 0}}
 .why,.cta .wrap{background-size:140% 140%,140% 140%,auto;animation:gshift 14s ease-in-out infinite alternate}@keyframes gshift{to{background-position:30% 20%,70% 80%,0 0}}
 @media(prefers-reduced-motion:reduce){.hero:before,.wa:before,footer:before,.cta .wrap,.why,h1 b,h2 b,.stage:before{animation:none}.rv{filter:none}}
+
+.ind{background:radial-gradient(45% 70% at 12% 0,rgba(18,74,120,.55),transparent 70%),radial-gradient(45% 70% at 92% 100%,rgba(190,60,12,.45),transparent 70%),#070707}
+.ind .head{margin-bottom:40px}.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;text-align:left}
+.ic{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,hsl(var(--h) 70% 36%),hsl(calc(var(--h) + 40) 60% 13%));transition:transform .4s,border-color .4s,box-shadow .4s,opacity .9s,filter .9s}
+.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ic:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.05) 62%);pointer-events:none}
+.ic.in:hover{transform:translateY(-6px);border-color:rgba(255,140,60,.6);box-shadow:0 22px 44px -20px rgba(255,90,30,.5)}.ic:hover img{transform:scale(1.07)}
+.ic .no{position:absolute;top:16px;left:18px;z-index:1;font-size:.72rem;letter-spacing:.14em;color:rgba(255,255,255,.75)}
+.ib{position:absolute;left:0;right:0;bottom:0;padding:20px;z-index:1}.ib b{display:block;font-size:1.05rem;font-weight:600;color:#fff;line-height:1.25}.ib small{display:block;margin-top:5px;color:#d6d0cb;font-size:.8rem;line-height:1.45}
+@media(max-width:720px){.igrid{grid-template-columns:1fr 1fr}.ic{aspect-ratio:1/1.15}}
 </style></head><body>
 <div id="app"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Details"><button class="lbx" id="lbx" aria-label="Close">✕</button><button class="lbn p" id="lbp" aria-label="Previous">‹</button><div id="lbc" style="width:100%;display:flex;justify-content:center"></div><button class="lbn n" id="lbn" aria-label="Next">›</button></div>
@@ -112,6 +122,7 @@ const cats=[...new Set(pr.map(p=>p.category).filter(Boolean))];
 const tiles=pr.filter(p=>p.image).map(p=>`<div class="tile" data-i="${pr.indexOf(p)}"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" decoding="async"></div>`).join('');
 const svc=d.services.map(s=>`<span>${esc(s.s||s)}</span>`).join('');
 const clh=cl.map(c=>c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy">`:`<span class="nm">${esc(c.name)}</span>`).join('');
+const inds=(d.industries&&d.industries.length?d.industries:(S.sectors||[])).map(x=>({name:x.name||x.i||x,image:x.image||'',text:x.text||''}));
 const gc=['#ff9a3c','#ff7a2a','#ff5a1f','#ff3d1f','#e22a1c','#b81c24','#7e1e3a','#2b4f7a','#1f7a9a','#2aa3b8','#3cc4d6','#62d6e6','#8ae6f2','#b4f0f8'];
 document.title=b.name+' | '+h.subtitle;
 app.innerHTML=`
@@ -128,7 +139,8 @@ app.innerHTML=`
 ${cl.length?`<section class="clients c" id="clients"><div class="wrap"><div class="head"><h2>${emph(d.clients_title||'Brands that trust us')}</h2></div></div><div class="marq"><div class="track">${clh}${clh}${clh}</div></div></section>`:''}
 <section id="process"><div class="wrap"><div class="head c rv"><h2>${emph(P.title)}</h2></div><div class="steps">${P.items.map((s,i)=>`<div class="step rv"><h3><i>0${i+1} ·</i>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}</div></div></section>
 <section class="why" id="about"><div class="wrap"><div class="head c rv"><h2>${emph(R.title)}</h2></div><div class="wgrid">${R.items.map(r=>`<div class="wc rv"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div>`).join('')}</div></div></section>
-<section><div class="wrap"><div class="head c rv"><h2>${emph(S.title)}</h2></div><div class="nums rv">${S.items.map(s=>`<div>${esc(s.value)}<small>${esc(s.label)}</small></div>`).join('')}</div><div class="secs rv"><b>${esc(S.sectors_title)}</b>${S.sectors.map(x=>`<span>${esc(x.i||x)}</span>`).join('')}</div></div></section>
+<section><div class="wrap"><div class="head c rv"><h2>${emph(S.title)}</h2></div><div class="nums rv">${S.items.map(s=>`<div>${esc(s.value)}<small>${esc(s.label)}</small></div>`).join('')}</div></div></section>
+<section class="ind c" id="industries"><div class="wrap"><div class="head rv"><h2>${emph(S.sectors_title||'Industries we serve')}</h2><p>${esc(d.industries_text||'Design that fits the way your industry speaks to its customers.')}</p></div><div class="igrid">${inds.map((x,i)=>`<div class="ic rv" style="--h:${(i*47+20)%360}">${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy" decoding="async">`:''}<span class="no">${String(i+1).padStart(2,'0')}</span><div class="ib"><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:''}</div></div>`).join('')}</div></div></section>
 ${B.posts.length?`<section id="blog" style="padding-top:20px"><div class="wrap"><div class="head c rv"><h2>${emph(B.title)}</h2></div><div class="posts">${B.posts.map((p,i)=>`<button class="post rv" data-p="${i}"><small>${esc(p.date)}</small><h3 style="margin:8px 0">${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><em>Read article →</em></button>`).join('')}</div></div></section>`:''}
 <section class="cta" id="contact"><div class="wrap"><h2>${emph(C.title)}</h2><p>${esc(C.text)}</p><div class="col"><a class="pill hot" href="${esc(C.link)}">${esc(C.button)}</a><a class="pill" href="mailto:${esc(K.email)}">${esc(K.email)}</a></div></div></section>
 <footer><div class="wrap"><div>${logo()}<p>${esc(b.tagline)}</p><p>${esc(d.footer)}</p></div><div><p>${K.address?esc(K.address)+'<br>':''}<a href="mailto:${esc(K.email)}">${esc(K.email)}</a></p><p><a href="tel:${esc(K.phone.replace(/\s/g,''))}">${esc(K.phone)}</a></p></div></div></footer>
