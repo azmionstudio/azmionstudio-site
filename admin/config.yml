@@ -133,6 +133,27 @@ collections:
         collapsed: true
         label_singular: industry
       collapsed: true
+    - label: Industries we serve (cards with images)
+      name: industries
+      widget: list
+      required: false
+      collapsed: true
+      label_singular: industry
+      summary: '{{fields.name}}'
+      hint: Optional. If you add industries here, they show as image cards. If empty, the simple industries list inside Stats
+        is used.
+      fields:
+      - label: Industry name
+        name: name
+        widget: string
+      - label: Image (optional)
+        name: image
+        widget: image
+        required: false
+      - label: Short line (optional)
+        name: text
+        widget: string
+        required: false
     - label: Work heading
       name: cases
       widget: object
