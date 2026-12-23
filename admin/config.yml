@@ -28,6 +28,11 @@ collections:
       - label: Tagline
         name: tagline
         widget: text
+      - label: 'Favicon (browser tab icon: SVG or PNG, square)'
+        name: favicon
+        widget: image
+        required: false
+        hint: Upload your favicon here. It replaces the tab icon on the website.
       collapsed: true
     - label: Menu
       name: nav
@@ -244,9 +249,18 @@ collections:
         - label: Title
           name: title
           widget: string
+        - label: Cover image (optional)
+          name: image
+          widget: image
+          required: false
         - label: Date
           name: date
-          widget: string
+          widget: datetime
+          default: '{{now}}'
+          date_format: MMMM D, YYYY
+          time_format: false
+          format: MMMM D, YYYY
+          picker_utc: false
         - label: Short summary
           name: excerpt
           widget: text
@@ -256,6 +270,7 @@ collections:
         collapsed: true
         summary: '{{fields.title}}'
         label_singular: post
+        add_to_top: true
       collapsed: true
     - label: Call to action
       name: cta
