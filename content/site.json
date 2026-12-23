@@ -95,6 +95,12 @@
       "Technology"
     ]
   },
+  "industries": [
+    {
+      "name": "Real Estate",
+      "image": "/images/uploads/hoarding-campaign.jpg"
+    }
+  ],
   "cases": {
     "title": "Selected work",
     "text": "A look at brands we have helped present themselves better."
