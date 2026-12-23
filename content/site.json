@@ -99,6 +99,10 @@
     {
       "name": "Real Estate",
       "image": "/images/uploads/hoarding-campaign.jpg"
+    },
+    {
+      "name": "Healthcare",
+      "image": "/images/uploads/healthcare-post-01.jpg"
     }
   ],
   "cases": {
