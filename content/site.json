@@ -2,7 +2,8 @@
   "brand": {
     "name": "Azmion Studio",
     "logo": "/images/uploads/azm-studio-white-web.svg",
-    "tagline": "Premium design and creative studio for brands that want to be taken seriously."
+    "tagline": "Premium design and creative studio for brands that want to be taken seriously.",
+    "favicon": "/images/uploads/azmion-studio-logo-03.svg"
   },
   "nav": [
     {
