@@ -103,6 +103,10 @@
     {
       "name": "Healthcare",
       "image": "/images/uploads/healthcare-post-01.jpg"
+    },
+    {
+      "image": "/images/uploads/solece-cafe-01.jpg",
+      "name": "Cafe"
     }
   ],
   "cases": {
