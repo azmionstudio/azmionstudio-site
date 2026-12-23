@@ -108,6 +108,7 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;backg
 .ic .no{position:absolute;top:16px;left:18px;z-index:1;font-size:.72rem;letter-spacing:.14em;color:rgba(255,255,255,.75)}
 .ib{position:absolute;left:0;right:0;bottom:0;padding:20px;z-index:1}.ib b{display:block;font-size:1.05rem;font-weight:600;color:#fff;line-height:1.25}.ib small{display:block;margin-top:5px;color:#d6d0cb;font-size:.8rem;line-height:1.45}
 @media(max-width:720px){.igrid{grid-template-columns:1fr 1fr}.ic{aspect-ratio:1/1.15}}
+.post img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:16px;display:block}.lbi.txt img{width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin-bottom:18px}.lbi.txt>div{max-height:90vh;overflow:auto}
 </style></head><body>
 <div id="app"></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Details"><button class="lbx" id="lbx" aria-label="Close">✕</button><button class="lbn p" id="lbp" aria-label="Previous">‹</button><div id="lbc" style="width:100%;display:flex;justify-content:center"></div><button class="lbn n" id="lbn" aria-label="Next">›</button></div>
@@ -115,7 +116,7 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;backg
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const emph=t=>{const w=String(t).split(' ');if(w.length<4)return esc(t);const k=Math.ceil(w.length/2);return esc(w.slice(0,k).join(' '))+' <b>'+esc(w.slice(k).join(' '))+'</b>'};
 const $=s=>document.querySelector(s);
-fetch('/content/site.json').then(r=>r.json()).then(d=>{
+fetch('/content/site.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
 const b=d.brand,h=d.hero,P=d.process,S=d.stats,R=d.reasons,B=d.blog,C=d.cta,K=d.contact,pr=d.projects||[],cl=d.clients||[];
 const logo=()=>b.logo?`<img src="${esc(b.logo)}" alt="${esc(b.name)}">`:`<span class="logo">${esc(b.name)}</span>`;
 const cats=[...new Set(pr.map(p=>p.category).filter(Boolean))];
@@ -125,6 +126,7 @@ const clh=cl.map(c=>c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)}" loadi
 const inds=(d.industries&&d.industries.length?d.industries:(S.sectors||[])).map(x=>({name:x.name||x.i||x,image:x.image||'',text:x.text||''}));
 const gc=['#ff9a3c','#ff7a2a','#ff5a1f','#ff3d1f','#e22a1c','#b81c24','#7e1e3a','#2b4f7a','#1f7a9a','#2aa3b8','#3cc4d6','#62d6e6','#8ae6f2','#b4f0f8'];
 document.title=b.name+' | '+h.subtitle;
+const fv=document.querySelector('link[rel=icon]');if(b.favicon&&fv){fv.href=b.favicon;fv.type=/\.svg(\?|$)/i.test(b.favicon)?'image/svg+xml':'image/png'}
 app.innerHTML=`
 <div class="pg" id="pg"></div><nav id="nv"><a href="#top" aria-label="Home">${logo()}</a><ul id="mn">${d.nav.map(n=>`<li><a href="${esc(n.link)}">${esc(n.label)}</a></li>`).join('')}</ul><div class="nr"><a class="pill nvcta" href="${esc(C.link)}">${esc(C.button)}</a><button class="burger" id="bg" aria-label="Menu">☰</button></div></nav>
 <header class="hero" id="top"><div class="wrap"><h1 class="rv">${emph(h.title)}</h1><p class="sub rv">${esc(h.subtitle)}</p><p class="txt rv">${esc(h.text)}</p>
@@ -141,7 +143,7 @@ ${cl.length?`<section class="clients c" id="clients"><div class="wrap"><div clas
 <section class="why" id="about"><div class="wrap"><div class="head c rv"><h2>${emph(R.title)}</h2></div><div class="wgrid">${R.items.map(r=>`<div class="wc rv"><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div>`).join('')}</div></div></section>
 <section><div class="wrap"><div class="head c rv"><h2>${emph(S.title)}</h2></div><div class="nums rv">${S.items.map(s=>`<div>${esc(s.value)}<small>${esc(s.label)}</small></div>`).join('')}</div></div></section>
 <section class="ind c" id="industries"><div class="wrap"><div class="head rv"><h2>${emph(S.sectors_title||'Industries we serve')}</h2><p>${esc(d.industries_text||'Design that fits the way your industry speaks to its customers.')}</p></div><div class="igrid">${inds.map((x,i)=>`<div class="ic rv" style="--h:${(i*47+20)%360}">${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy" decoding="async">`:''}<span class="no">${String(i+1).padStart(2,'0')}</span><div class="ib"><b>${esc(x.name)}</b>${x.text?`<small>${esc(x.text)}</small>`:''}</div></div>`).join('')}</div></div></section>
-${B.posts.length?`<section id="blog" style="padding-top:20px"><div class="wrap"><div class="head c rv"><h2>${emph(B.title)}</h2></div><div class="posts">${B.posts.map((p,i)=>`<button class="post rv" data-p="${i}"><small>${esc(p.date)}</small><h3 style="margin:8px 0">${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><em>Read article →</em></button>`).join('')}</div></div></section>`:''}
+${B.posts.length?`<section id="blog" style="padding-top:20px"><div class="wrap"><div class="head c rv"><h2>${emph(B.title)}</h2></div><div class="posts">${B.posts.map((p,i)=>`<button class="post rv" data-p="${i}">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" decoding="async">`:''}<small>${esc(p.date)}</small><h3 style="margin:8px 0">${esc(p.title)}</h3><p>${esc(p.excerpt)}</p><em>Read article →</em></button>`).join('')}</div></div></section>`:''}
 <section class="cta" id="contact"><div class="wrap"><h2>${emph(C.title)}</h2><p>${esc(C.text)}</p><div class="col"><a class="pill hot" href="${esc(C.link)}">${esc(C.button)}</a><a class="pill" href="mailto:${esc(K.email)}">${esc(K.email)}</a></div></div></section>
 <footer><div class="wrap"><div>${logo()}<p>${esc(b.tagline)}</p><p>${esc(d.footer)}</p></div><div><p>${K.address?esc(K.address)+'<br>':''}<a href="mailto:${esc(K.email)}">${esc(K.email)}</a></p><p><a href="tel:${esc(K.phone.replace(/\s/g,''))}">${esc(K.phone)}</a></p></div></div></footer>
 <a class="wa" href="https://wa.me/${esc(K.whatsapp)}" aria-label="${esc(K.whatsapp_label)}" title="${esc(K.whatsapp_label)}"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>`;
@@ -154,7 +156,7 @@ $('#ft').onclick=e=>{const t=e.target.closest('button');if(!t)return;document.qu
 const lb=$('#lb'),lc=$('#lbc');let cur=0,list=[];
 const show=i=>{cur=(i+list.length)%list.length;const p=pr[list[cur]];lc.innerHTML=`<div class="lbi">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}">`:''}<div><small>${esc(p.category)}</small><h3>${esc(p.title)}</h3>${p.description?`<div class="body">${esc(p.description)}</div>`:''}<a class="pill hot" href="${p.link?esc(p.link):esc(C.link)}">${p.link?'View project':esc(C.button)}</a></div></div>`};
 const open=i=>{list=[...document.querySelectorAll('.card:not(.h)')].map(c=>+c.dataset.i);if(!list.includes(i))list=pr.map((_,k)=>k);cur=list.indexOf(i);show(cur);lb.classList.add('on');document.body.style.overflow='hidden';$('#lbx').focus()};
-const post=i=>{const p=B.posts[i];lc.innerHTML=`<div class="lbi txt"><div><small>${esc(p.date)}</small><h3>${esc(p.title)}</h3><div class="body">${esc(p.body)}</div></div></div>`;list=[];lb.classList.add('on');document.body.style.overflow='hidden';$('#lbx').focus()};
+const post=i=>{const p=B.posts[i];lc.innerHTML=`<div class="lbi txt"><div>${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}">`:''}<small>${esc(p.date)}</small><h3>${esc(p.title)}</h3><div class="body">${esc(p.body)}</div></div></div>`;list=[];lb.classList.add('on');document.body.style.overflow='hidden';$('#lbx').focus()};
 const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-i]'),p=e.target.closest('[data-p]');if(c)open(+c.dataset.i);else if(p)post(+p.dataset.p);else if(e.target===lb)close()});
 $('#lbx').onclick=close;$('#lbp').onclick=()=>list.length&&show(cur-1);$('#lbn').onclick=()=>list.length&&show(cur+1);
